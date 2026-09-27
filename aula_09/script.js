@@ -1,462 +1,4 @@
-// /* ==========================================================================
-//    1. BASE DE DADOS (ARRAY COM 10 RECEITAS PROFISSIONAIS)
-//    ========================================================================== */
-// const dadosReceitasIniciais = [
-//   {
-//     id: 1,
-//     nome: "Strogonoff de Frango Suculento",
-//     // ⬇️ ALTERE AQUI A URL OU O CAMINHO DA SUA IMAGEM DA RECEITA 1 ⬇️
-//     imagem: "imagens/strogonoff-de-frango-1.jpg",
-//     categoria: "Prato Principal",
-//     tempoPreparo: "30 min",
-//     nivelDificuldade: "Fácil",
-//     resumoBeneficio: "Refeição clássica, rápida e perfeita para o almoço em família.",
-//     alertaComplexidade: "Cuide para não deixar o creme de leite ferver para evitar que talhe.",
-//     ingredientes: [
-//       "500g de peito de frango em cubos",
-//       "1 caixinha de creme de leite",
-//       "2 colheres (sopa) de extrato de tomate",
-//       "1 colher (sopa) de ketchup",
-//       "1 colher (sopa) de mostarda",
-//       "1/2 cebola picada",
-//       "Alho, sal e pimenta-do-reino a gosto"
-//     ],
-//     modoPreparo: [
-//       "Em uma panela, doure o alho e a cebola no azeite.",
-//       "Adicione o frango em cubos e refogue até dourar.",
-//       "Acrescente a mostarda, ketchup e o extrato de tomate. Misture bem.",
-//       "Desligue o fogo e adicione o creme de leite, mexendo até incorporar.",
-//       "Sirva quente com arroz e batata palha."
-//     ]
-//   },
-//   {
-//     id: 2,
-//     nome: "Mousse de Limão Rápida",
-//     imagem: "imagens/mousse-de-limao.jpeg",
-//     categoria: "Sobremesa",
-//     tempoPreparo: "15 min (+ 2h geladeira)",
-//     nivelDificuldade: "Fácil",
-//     resumoBeneficio: "Refrescante, leva apenas 3 ingredientes e fica pronta em minutos.",
-//     alertaComplexidade: "Use limões frescos. Evite bater excessivamente o suco para não amargar.",
-//     ingredientes: [
-//       "1 lata de leite condensado",
-//       "1 caixinha de creme de leite",
-//       "1/2 xícara de suco de limão espremido na hora",
-//       "Raspas de limão para decorar"
-//     ],
-//     modoPreparo: [
-//       "No liquidificador, bata o leite condensado e o creme de leite por 1 minuto.",
-//       "Com o liquidificador ligado, adicione o suco de limão aos poucos até engrossar.",
-//       "Despeje em taças e leve à geladeira por pelo menos 2 horas.",
-//       "Decore com raspas de limão antes de servir."
-//     ]
-//   },
-//   {
-//     id: 3,
-//     nome: "Risoto de Cogumelos Shimeji",
-//     imagem: "imagens/risoto.webp",
-//     categoria: "Prato Principal",
-//     tempoPreparo: "45 min",
-//     nivelDificuldade: "Médio",
-//     resumoBeneficio: "Prato sofisticado com textura aveludada e sabor marcante.",
-//     alertaComplexidade: "Adicione o caldo quente aos poucos e mexe continuamente para soltar o amido.",
-//     ingredientes: [
-//       "200g de arroz arbóreo",
-//       "200g de cogumelos shimeji frescos",
-//       "1 litro de caldo de legumes quente",
-//       "1/2 xícara de vinho branco seco",
-//       "1/2 cebola picada",
-//       "2 colheres (sopa) de manteiga gelada",
-//       "50g de queijo parmesão ralado"
-//     ],
-//     modoPreparo: [
-//       "Em uma frigideira, salteie os cogumelos na manteiga e reserve.",
-//       "Em uma panela, refogue a cebola e adicione o arroz arbóreo.",
-//       "Adicione o vinho branco e mexe até evaporar totalmente.",
-//       "Vá adicionando o caldo de legumes aos poucos, mexendo sempre até o arroz ficar al dente.",
-//       "Desligue o fogo, adicione os cogumelos, o parmesão e a manteiga gelada. Misture vigorosamente."
-//     ]
-//   },
-//   {
-//     id: 4,
-//     nome: "Guacamole Tradicional Mexicana",
-//     imagem: "imagens/guacamole.jpg",
-//     categoria: "Entrada",
-//     tempoPreparo: "15 min",
-//     nivelDificuldade: "Fácil",
-//     resumoBeneficio: "Entrada leve, highly nutritiva e repleta de gorduras boas.",
-//     alertaComplexidade: "O abacate deve estar maduro. Consuma logo após o preparo para não oxidar.",
-//     ingredientes: [
-//       "2 abacates maduros (ou 4 avocados)",
-//       "1 tomate sem sementes picado",
-//       "1/2 cebola roxa bem picada",
-//       "Coentro picado a gosto",
-//       "Suco de 1 limão",
-//       "Azeite, sal e pimenta a gosto"
-//     ],
-//     modoPreparo: [
-//       "Amasse os abacates com um garfo em uma tigela, mantendo alguns pedaços.",
-//       "Adicione o tomate, a cebola roxa e o coentro.",
-//       "Regue com o suco de limão e azeite.",
-//       "Tempere com sal e pimenta e misture bem. Sirva com nachos."
-//     ]
-//   },
-//   {
-//     id: 5,
-//     nome: "Panqueca Americana Fofinha",
-//     // imagem: "https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?auto=format&fit=crop&w=600&q=80",
-//     imagem: "imagens/panqueca.webp",
-//     categoria: "Lanche",
-//     tempoPreparo: "20 min",
-//     nivelDificuldade: "Fácil",
-//     resumoBeneficio: "Opção perfeita e aconchegante para um café da manhã especial.",
-//     alertaComplexidade: "Não misture a massa em excesso; bolinhas são normais e deixam a panqueca macia.",
-//     ingredientes: [
-//       "1 e 1/2 xícara de farinha de trigo",
-//       "1 xícara de leite",
-//       "1 ovo",
-//       "2 colheres (sopa) de açúcar",
-//       "1 colher (sopa) de fermento em pó",
-//       "1 pitada de sal"
-//     ],
-//     modoPreparo: [
-//       "Misture os ingredientes secos em uma tigela.",
-//       "Em outro recipiente, bata o ovo com o leite e adicione aos secos.",
-//       "Misture delicadamente apenas até incorporar.",
-//       "Aaqueça uma frigideira untada e despeje uma concha de massa.",
-//       "Quando surgirem bolhas, vire e doure o outro lado."
-//     ]
-//   },
-//   {
-//     id: 6,
-//     nome: "Petit Gâteau de Chocolate",
-//     // imagem: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=600&q=80",
-//     imagem: "imagens/petit_gateau.jpg",
-//     categoria: "Sobremesa",
-//     tempoPreparo: "25 min",
-//     nivelDificuldade: "Difícil",
-//     resumoBeneficio: "Sobremesa clássica de restaurante com recheio cremoso irresistível.",
-//     alertaComplexidade: "O tempo de forno precisa ser exato; se assar demais, vira um bolo comum.",
-//     ingredientes: [
-//       "200g de chocolate meio amargo",
-//       "2 colheres de manteiga",
-//       "2 ovos e 2 gemas",
-//       "1/2 xícara de açúcar",
-//       "2 colheres (sopa) de farinha de trigo"
-//     ],
-//     modoPreparo: [
-//       "Derreta o chocolate com a manteiga em banho-maria.",
-//       "Bata os ovos, as gemas e o açúcar até obter uma mistura clara.",
-//       "Junte o chocolate derretido e adicione a farinha peneirada.",
-//       "Despeje em forminhas untadas e enfarinhadas.",
-//       "Asse em forno pré-aquecido a 200°C por exatamente 8 a 10 minutos."
-//     ]
-//   },
-//   {
-//     id: 7,
-//     nome: "Tapioca Recheada de Queijo e Presunto",
-//     // imagem: "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=600&q=80",
-//     imagem: "imagens/tapioca.webp",
-//     categoria: "Lanche",
-//     tempoPreparo: "10 min",
-//     nivelDificuldade: "Fácil",
-//     resumoBeneficio: "Lanche sem glúten, extremamente rápido e prático.",
-//     alertaComplexidade: "A frigideira deve estar quente antes de espalhar a goma de tapioca.",
-//     ingredientes: [
-//       "4 colheres (sopa) de goma de tapioca hidratada",
-//       "2 fatias de queijo muçarela",
-//       "2 fatias de presunto",
-//       "Orégano a gosto"
-//     ],
-//     modoPreparo: [
-//       "Peneire a goma de tapioca diretamente em uma frigideira antiaderente aquecida.",
-//       "Modelos a massa com as costas de uma colher até cobrir o fundo.",
-//       "Quando a massa unir, coloque o queijo, o presunto e o orégano em uma das metades.",
-//       "Dobre a tapioca ao meio e deixe o queijo derreter ligeiramente."
-//     ]
-//   },
-//   {
-//     id: 8,
-//     nome: "Sopa Creme de Abóbora com Gengibre",
-//     // imagem: "https://images.unsplash.com/photo-1476718406336-bb5a9690ee2a?auto=format&fit=crop&w=600&q=80",
-//     imagem: "imagens/sopa.webp",
-//     categoria: "Entrada",
-//     tempoPreparo: "35 min",
-//     nivelDificuldade: "Fácil",
-//     resumoBeneficio: "Confortante, termogênica e perfeita para dias frios.",
-//     alertaComplexidade: "Cuidado com a quantidade de gengibre para não se sobrepor ao sabor da abóbora.",
-//     ingredientes: [
-//       "500g de abóbora cabotiá descascada e picada",
-//       "1 colher (chá) de gengibre ralado",
-//       "1 cebola picada",
-//       "2 dentes de alho",
-//       "750ml de água ou caldo vegetal",
-//       "Azeite, sal e pimenta a gosto"
-//     ],
-//     modoPreparo: [
-//       "Refogue a cebola, o alho e o gengibre no azeite.",
-//       "Adicione a abóbora e o caldo de legumes. Cozinhe até a abóbora amaciar.",
-//       "Bata tudo no liquidificador (ou mixer) até obter um creme liso.",
-//       "Volte à panela, ajuste o sal e sirva bem quente."
-//     ]
-//   },
-//   {
-//     id: 9,
-//     nome: "Lasanha à Bolonhesa Clássica",
-//     // imagem: "https://images.unsplash.com/photo-1574894709920-11b28e7367e3?auto=format&fit=crop&w=600&q=80",
-//     imagem: "imagens/lasanha.webp",
-//     categoria: "Prato Principal",
-//     tempoPreparo: "1h 15 min",
-//     nivelDificuldade: "Médio",
-//     resumoBeneficio: "Prato farto e reconfortante, ideal para almoços de domingo.",
-//     alertaComplexidade: "Garanta que o molho fique bem suculento para cozinhar a massa no forno.",
-//     ingredientes: [
-//       "500g de massa para lasanha",
-//       "500g de carne moída",
-//       "2 saches de molho de tomate",
-//       "300g de queijo muçarela fatiado",
-//       "300g de presunto fatiado",
-//       "Alho, cebola, sal e manjericão a gosto"
-//     ],
-//     modoPreparo: [
-//       "Prepare o molho bolonhesa refogando alho, cebola, carne moída e o molho de tomate.",
-//       "Em um refratário, monte camadas: molho, massa, presunto, queijo.",
-//       "Repita o processo finalizando com bastante queijo por cima.",
-//       "Leve ao forno pré-aquecido a 180°C por 30 a 40 minutos até gratinar."
-//     ]
-//   },
-//   {
-//     id: 10,
-//     nome: "Smoothie de Frutas Vermelhas",
-//     // imagem: "https://images.unsplash.com/photo-1553530666-ba11a7da3888?auto=format&fit=crop&w=600&q=80",
-//     imagem: "imagens/smoothie.jpg",
-//     categoria: "Lanche",
-//     tempoPreparo: "5 min",
-//     nivelDificuldade: "Fácil",
-//     resumoBeneficio: "Bebida antioxidante, gelada e muito rápida.",
-//     alertaComplexidade: "Utilize frutas congeladas para garantir a consistência cremosa ideal.",
-//     ingredientes: [
-//       "1 xícara de frutas vermelhas congeladas (morango, amora, mirtilo)",
-//       "1 banana madura congelada",
-//       "200ml de leite ou bebida vegetal",
-//       "1 colher (sopa) de mel (opcional)"
-//     ],
-//     modoPreparo: [
-//       "Coloque todos os ingredientes no liquidificador.",
-//       "Bata em velocidade alta até obter uma mistura homogênea e espessa.",
-//       "Sirva imediatamente em um copo alto."
-//     ]
-//   }
-// ];
 
-// /* ==========================================================================
-//    2. ESTADO DA APLICAÇÃO E LOCALSTORAGE
-//    ========================================================================== */
-// let receitas = [];
-// let favoritos = [];
-
-// function inicializarDados() {
-//   const receitasSalvas = localStorage.getItem("receitas_db");
-//   const favsSalvos = localStorage.getItem("receitas_favoritas");
-
-//   if (receitasSalvas) {
-//     receitas = JSON.parse(receitasSalvas);
-//   } else {
-//     receitas = dadosReceitasIniciais;
-//     localStorage.setItem("receitas_db", JSON.stringify(receitas));
-//   }
-
-//   if (favsSalvos) {
-//     favoritos = JSON.parse(favsSalvos);
-//   }
-// }
-
-// /* ==========================================================================
-//    3. ELEMENTOS DO DOM (INTERAÇÃO)
-//    ========================================================================== */
-// const recipesGrid = document.getElementById("recipesGrid");
-// const quickPills = document.getElementById("quickPills");
-// const searchInput = document.getElementById("searchInput");
-// const categoryFilter = document.getElementById("categoryFilter");
-// const difficultyFilter = document.getElementById("difficultyFilter");
-// const emptyState = document.getElementById("emptyState");
-// const resetFavoritesBtn = document.getElementById("resetFavoritesBtn");
-
-// /* ==========================================================================
-//    4. FUNÇÕES DE RENDERIZAÇÃO
-//    ========================================================================== */
-
-// function renderizarPilulasNav(lista) {
-//   quickPills.innerHTML = "";
-//   lista.forEach(receita => {
-//     const pill = document.createElement("button");
-//     pill.className = "pill-btn";
-//     pill.textContent = receita.nome;
-//     pill.addEventListener("click", () => rolarParaReceita(receita.id));
-//     quickPills.appendChild(pill);
-//   });
-// }
-
-// function renderizarReceitas(lista) {
-//   recipesGrid.innerHTML = "";
-
-//   if (lista.length === 0) {
-//     emptyState.classList.remove("hidden");
-//     return;
-//   } else {
-//     emptyState.classList.add("hidden");
-//   }
-
-//   for (let i = 0; i < lista.length; i++) {
-//     const receita = lista[i];
-//     const isFav = favoritos.includes(receita.id);
-
-//     const card = document.createElement("article");
-//     card.className = "recipe-card";
-//     card.id = `recipe-${receita.id}`;
-
-//     const ingredientesHTML = receita.ingredientes.map(ing => `<li>${ing}</li>`).join("");
-//     const passosHTML = receita.modoPreparo.map(passo => `<li>${passo}</li>`).join("");
-
-//     card.innerHTML = `
-//       <div>
-//         <!-- Imagem da Receita Renders Dinamicamente -->
-//         <div class="card-image-container">
-//           <img src="${receita.imagem}" alt="${receita.nome}" class="card-image">
-//         </div>
-
-//         <div class="card-header">
-//           <div class="badge-group">
-//             <span class="badge badge-cat">${receita.categoria}</span>
-//             <span class="badge badge-${receita.nivelDificuldade}">${receita.nivelDificuldade}</span>
-//           </div>
-//           <h2 class="recipe-title">
-//             ${receita.nome}
-//             <button class="btn-favorite" onclick="alternarFavorito(${receita.id})" title="Favoritar">
-//               ${isFav ? "❤️" : "🤍"}
-//             </button>
-//           </h2>
-//           <span class="prep-time">⏱️ ${receita.tempoPreparo}</span>
-//         </div>
-
-//         <div class="info-block">
-//           <p class="benefit-text"><strong>Por que fazer:</strong> ${receita.resumoBeneficio}</p>
-//           <div class="alert-box">
-//             <strong>⚠️ Atenção:</strong> ${receita.alertaComplexidade}
-//           </div>
-//         </div>
-
-//         <div class="details-container" id="details-${receita.id}">
-//           <h3 class="section-title">🛒 Ingredientes</h3>
-//           <ul class="ingredients-list">
-//             ${ingredientesHTML}
-//           </ul>
-
-//           <h3 class="section-title">👩‍🍳 Modo de Preparo</h3>
-//           <ol class="steps-list">
-//             ${passosHTML}
-//           </ol>
-//         </div>
-//       </div>
-
-//       <button class="btn-toggle" onclick="alternarExpansaoCard(${receita.id})">
-//         Ver Receita Completa
-//       </button>
-//     `;
-
-//     recipesGrid.appendChild(card);
-//   }
-// }
-
-// /* ==========================================================================
-//    5. LÓGICA DE INTERAÇÃO E EVENTOS
-//    ========================================================================== */
-
-// function alternarExpansaoCard(id) {
-//   const card = document.getElementById(`recipe-${id}`);
-//   const btn = card.querySelector(".btn-toggle");
-
-//   card.classList.toggle("expanded");
-
-//   if (card.classList.contains("expanded")) {
-//     btn.textContent = "Ocultar Receita";
-//   } else {
-//     btn.textContent = "Ver Receita Completa";
-//   }
-// }
-
-// function rolarParaReceita(id) {
-//   const card = document.getElementById(`recipe-${id}`);
-//   if (card) {
-//     card.scrollIntoView({ behavior: "smooth", block: "center" });
-//     card.classList.add("highlight");
-//     setTimeout(() => {
-//       card.classList.remove("highlight");
-//     }, 2000);
-//   }
-// }
-
-// function alternarFavorito(id) {
-//   const index = favoritos.indexOf(id);
-
-//   if (index === -1) {
-//     favoritos.push(id);
-//   } else {
-//     favoritos.splice(index, 1);
-//   }
-
-//   localStorage.setItem("receitas_favoritas", JSON.stringify(favoritos));
-//   aplicarFiltros();
-// }
-
-// function aplicarFiltros() {
-//   const termoBusca = searchInput.value.toLowerCase().trim();
-//   const catSelecionada = categoryFilter.value;
-//   const difSelecionada = difficultyFilter.value;
-
-//   const receitasFiltradas = receitas.filter(receita => {
-//     const bateuNome = receita.nome.toLowerCase().includes(termoBusca);
-//     let bateuIngrediente = false;
-
-//     let k = 0;
-//     while (k < receita.ingredientes.length) {
-//       if (receita.ingredientes[k].toLowerCase().includes(termoBusca)) {
-//         bateuIngrediente = true;
-//         break;
-//       }
-//       k++;
-//     }
-
-//     const bateuTexto = bateuNome || bateuIngrediente;
-//     const bateuCategoria = (catSelecionada === "todas" || receita.categoria === catSelecionada);
-//     const bateuDificuldade = (difSelecionada === "todas" || receita.nivelDificuldade === difSelecionada);
-
-//     return bateuTexto && bateuCategoria && bateuDificuldade;
-//   });
-
-//   renderizarReceitas(receitasFiltradas);
-// }
-
-// /* ==========================================================================
-//    6. INICIALIZAÇÃO
-//    ========================================================================== */
-// function iniciar() {
-//   inicializarDados();
-//   renderizarPilulasNav(receitas);
-//   renderizarReceitas(receitas);
-
-//   searchInput.addEventListener("input", aplicarFiltros);
-//   categoryFilter.addEventListener("change", aplicarFiltros);
-//   difficultyFilter.addEventListener("change", aplicarFiltros);
-
-//   resetFavoritesBtn.addEventListener("click", () => {
-//     favoritos = [];
-//     localStorage.removeItem("receitas_favoritas");
-//     aplicarFiltros();
-//   });
-// }
-
-// document.addEventListener("DOMContentLoaded", iniciar);
 
 
 
@@ -467,7 +9,7 @@ const receitasPadrao = [
   {
     id: 1,
     nome: "Strogonoff de Frango Suculento",
-    imagem: "https://images.unsplash.com/photo-1532550907401-a500c9a57435?auto=format&fit=crop&w=600&q=80",
+    imagem: "./imagens/strogonoff.jpg",
     categoria: "Prato Principal",
     tempoPreparo: "30 min",
     nivelDificuldade: "Fácil",
@@ -481,7 +23,7 @@ const receitasPadrao = [
   {
     id: 2,
     nome: "Mousse de Limão Rápida",
-    imagem: "https://images.unsplash.com/photo-1528740561666-dc2479dc08ab?auto=format&fit=crop&w=600&q=80",
+    imagem: "./imagens/mousse.jpeg",
     categoria: "Sobremesa",
     tempoPreparo: "15 min (+ 2h geladeira)",
     nivelDificuldade: "Fácil",
@@ -495,7 +37,7 @@ const receitasPadrao = [
   {
     id: 3,
     nome: "Risoto de Cogumelos Shimeji",
-    imagem: "https://images.unsplash.com/photo-1633964913295-ceb43826e7c9?auto=format&fit=crop&w=600&q=80",
+    imagem: "./imagens/risoto.webp",
     categoria: "Prato Principal",
     tempoPreparo: "45 min",
     nivelDificuldade: "Médio",
@@ -509,7 +51,7 @@ const receitasPadrao = [
   {
     id: 4,
     nome: "Guacamole Tradicional Mexicana",
-    imagem: "https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=600&q=80",
+    imagem: "./imagens/guacamole.jpg",
     categoria: "Entrada",
     tempoPreparo: "15 min",
     nivelDificuldade: "Fácil",
@@ -523,7 +65,7 @@ const receitasPadrao = [
   {
     id: 5,
     nome: "Panqueca Americana Fofinha",
-    imagem: "https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?auto=format&fit=crop&w=600&q=80",
+    imagem: "./imagens/panqueca.webp",
     categoria: "Lanche",
     tempoPreparo: "20 min",
     nivelDificuldade: "Fácil",
@@ -537,7 +79,7 @@ const receitasPadrao = [
   {
     id: 6,
     nome: "Petit Gâteau de Chocolate",
-    imagem: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=600&q=80",
+    imagem: "./imagens/petit.jpg",
     categoria: "Sobremesa",
     tempoPreparo: "25 min",
     nivelDificuldade: "Difícil",
@@ -551,7 +93,7 @@ const receitasPadrao = [
   {
     id: 7,
     nome: "Tapioca de Queijo e Presunto",
-    imagem: "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=600&q=80",
+    imagem: "./imagens/tapioca.webp",
     categoria: "Lanche",
     tempoPreparo: "10 min",
     nivelDificuldade: "Fácil",
@@ -565,7 +107,7 @@ const receitasPadrao = [
   {
     id: 8,
     nome: "Sopa Creme de Abóbora",
-    imagem: "https://images.unsplash.com/photo-1476718406336-bb5a9690ee2a?auto=format&fit=crop&w=600&q=80",
+    imagem: "./imagens/sopa.webp",
     categoria: "Entrada",
     tempoPreparo: "35 min",
     nivelDificuldade: "Fácil",
@@ -579,7 +121,7 @@ const receitasPadrao = [
   {
     id: 9,
     nome: "Lasanha à Bolonhesa",
-    imagem: "https://images.unsplash.com/photo-1574894709920-11b28e7367e3?auto=format&fit=crop&w=600&q=80",
+    imagem: "./imagens/strogonoff.jpg",
     categoria: "Prato Principal",
     tempoPreparo: "1h 15 min",
     nivelDificuldade: "Médio",
