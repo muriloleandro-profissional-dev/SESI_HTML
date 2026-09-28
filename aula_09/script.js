@@ -121,7 +121,7 @@ const receitasPadrao = [
   {
     id: 9,
     nome: "Lasanha à Bolonhesa",
-    imagem: "./imagens/strogonoff.jpg",
+    imagem: "./imagens/lasanha.webp",
     categoria: "Prato Principal",
     tempoPreparo: "1h 15 min",
     nivelDificuldade: "Médio",
